@@ -62,6 +62,11 @@
   tg?.expand();
 
   const initData = tg?.initData || "";
+    const urlParams = new URLSearchParams(window.location.search);
+  const devUser = urlParams.get("dev_user") || localStorage.getItem("dev_user") || "1001";
+  if (urlParams.get("dev_user")) {
+    localStorage.setItem("dev_user", urlParams.get("dev_user"));
+  }
   let feed = [];
   let idx = 0;
 
@@ -79,6 +84,8 @@
       headers: {
         "Content-Type": "application/json",
         "X-Init-Data": initData,
+                "X-Dev-User": devUser,
+        
       },
       body: body ? JSON.stringify(body) : null,
     });
